@@ -1,7 +1,7 @@
 description = "Avalon game server"
 secrets = ["AVALON_ADMIN_USERS", "AVALON_CLOUDFLARE_ACCOUNT_ID", "AVALON_CLOUDFLARE_API_TOKEN"]
 
-# This folder is Avalon's adapter to the homelab stack
+# This folder is Avalon's adapter to the Hearth stack
 # (github.com/shengjiex98/homelab), which runs these tasks when a host lists
 # avalon in APPS. Everything here is a setting the server or deploy/ already
 # takes from its environment.

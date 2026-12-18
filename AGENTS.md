@@ -84,15 +84,15 @@ with `gh api -X DELETE repos/<owner>/<repo>/git/refs/heads/<branch>`.
 
 ## The checkout on the game server is not the live deployment
 
-No running service reads `~/avalon`. The application runs from an immutable
-release chosen by a symlink. But `~/avalon` on the game server is the
-deployment control plane: homelab runs `deploy/` and `homelab/tasks/` from it
+No running service reads `~/apps/avalon`. The application runs from an immutable
+release chosen by a symlink. But `~/apps/avalon` on the game server is the
+deployment control plane: Hearth runs `deploy/` and `hearth/tasks/` from it
 (see [Host control plane](docs/deployment.md#host-control-plane)). Keep that
 clone on `main` with no local edits, and do all work in a worktree.
 
-Changes under `deploy/` and `homelab/` do not install themselves. They go
+Changes under `deploy/` and `hearth/` do not install themselves. They go
 through CI and the normal release rollout like any other change, but a human
-must then pull the host clone and run `./homelab apply` in homelab, whose app
+must then pull the host clone and run `./hearth apply` in Hearth, whose app
 list never pulls this clone on its own. Application releases never execute or
 overwrite deployment code.
 
