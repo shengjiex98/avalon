@@ -35,20 +35,20 @@ The running application and deployment authority are separate:
 ├── releases/<commit>/
 └── rollback/<target-commit>/
 
-~/avalon/                     a trusted clone on main: the control plane
+~/apps/avalon/                a trusted clone on main: the control plane
 ├── deploy/                   updater.sh, verify-pointer.mjs, listen.mjs, start.mjs
-└── homelab/tasks/            the server, listener and updater, as tasks
+└── hearth/tasks/             the server, listener and updater, as tasks
 ```
 
-On the game host, the [homelab](https://github.com/shengjiex98/homelab) stack
-runs the three tasks in [`homelab/tasks/`](../homelab/tasks/) from this clone:
+On the game host, the [Hearth](https://github.com/shengjiex98/homelab) stack
+runs the three tasks in [`hearth/tasks/`](../hearth/tasks/) from this clone:
 the server, the trigger listener, and an hourly updater. Their manifests set
-every path, socket and unit name below. Homelab's app list does not
-auto-update this clone, so a change under `deploy/` or `homelab/` goes live
-only when someone pulls the clone on the host and runs `./homelab apply` in the
-homelab checkout. Application releases never execute or overwrite this code.
+every path, socket and unit name below. Hearth's app list does not
+auto-update this clone, so a change under `deploy/` or `hearth/` goes live
+only when someone pulls the clone on the host and runs `./hearth apply` in the
+Hearth checkout. Application releases never execute or overwrite this code.
 
-On a new host, run the updater once (`./homelab tasks run avalon-update`)
+On a new host, run the updater once (`./hearth tasks run avalon-update`)
 before the server starts, so a release is selected.
 
 ### Running by hand
@@ -57,7 +57,7 @@ Nothing above is required. Each piece takes its settings from the environment:
 
 | Piece | Command | Settings |
 |---|---|---|
-| Server | `node ~/avalon/deploy/start.mjs`, from the release directory | `PORT` and `HOST`, or `LISTEN_SOCKET`; `AVALON_STATE_FILE` (default `$XDG_STATE_HOME/avalon/rooms.json`); `ALLOW_ORIGIN`; `ADMIN_USERS`, `ADMIN_SOCKET`; `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` |
+| Server | `node ~/apps/avalon/deploy/start.mjs`, from the release directory | `PORT` and `HOST`, or `LISTEN_SOCKET`; `AVALON_STATE_FILE` (default `$XDG_STATE_HOME/avalon/rooms.json`); `ALLOW_ORIGIN`; `ADMIN_USERS`, `ADMIN_SOCKET`; `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` |
 | Updater | `deploy/updater.sh reconcile` | `AVALON_UNIT` (default `avalon`), `AVALON_ENV_FILE` (default `~/.config/avalon.env`), `AVALON_RELEASE_ROOT`, `AVALON_STATE_FILE`, `LISTEN_SOCKET` or `PORT`, `NTFY_SERVER`, `NTFY_TOPIC` |
 | Listener | `node deploy/listen.mjs` | `NTFY_SERVER`, `NTFY_TOPIC`, `AVALON_UPDATE_UNIT` (default `avalon-update.service`) |
 
@@ -65,7 +65,7 @@ The updater stops and starts the server's systemd unit around a switch, so a
 hand-run server needs a unit of its own with that name.
 
 Production requires Node 24. Host configuration and secrets live outside the
-repository: on the game host homelab supplies them to the tasks, and run by
+repository: on the game host Hearth supplies them to the tasks, and run by
 hand they come from the environment or `AVALON_ENV_FILE`. Consult
 [`deploy/updater.sh`](../deploy/updater.sh) for accepted values.
 
@@ -138,6 +138,6 @@ The optional [public Pages client](https://shengjiex98.github.io/avalon/) uses
 the repository `API_BASE` variable. Its server-before-client ordering and
 generated configuration are defined in the deployment workflow.
 
-The checkout at `~/avalon` is not live. It is an ordinary clone used for
+The checkout at `~/apps/avalon` is not live. It is an ordinary clone used for
 development and as the trusted source for manually installing control-plane
 changes.

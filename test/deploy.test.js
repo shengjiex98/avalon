@@ -311,9 +311,9 @@ test('the installed updater owns compatibility, activation, and rollback orderin
 });
 
 test('the server and the updater snapshot the same file', async () => {
-  const server = await read('../homelab/tasks/avalon/task.toml');
-  const update = await read('../homelab/tasks/avalon-update/task.toml');
-  const listen = await read('../homelab/tasks/avalon-listen/task.toml');
+  const server = await read('../hearth/tasks/avalon/task.toml');
+  const update = await read('../hearth/tasks/avalon-update/task.toml');
+  const listen = await read('../hearth/tasks/avalon-listen/task.toml');
   const setting = (text, key) => text.match(new RegExp(`^${key} = "(.+)"$`, 'm'))?.[1];
   // The updater backs up the file the server writes, and checks health on the
   // socket the server listens on.
@@ -322,8 +322,8 @@ test('the server and the updater snapshot the same file', async () => {
     assert.equal(setting(update, key), setting(server, key), key);
   }
   // Each unit name points at the task that really runs it.
-  assert.equal(setting(update, 'AVALON_UNIT'), 'homelab-task-avalon.service');
-  assert.equal(setting(listen, 'AVALON_UPDATE_UNIT'), 'homelab-task-avalon-update.service');
+  assert.equal(setting(update, 'AVALON_UNIT'), 'hearth-task-avalon.service');
+  assert.equal(setting(listen, 'AVALON_UPDATE_UNIT'), 'hearth-task-avalon-update.service');
 
   // Run by hand, the server and the updater fall back to the same XDG file.
   const updater = await read('../deploy/updater.sh');
@@ -333,7 +333,7 @@ test('the server and the updater snapshot the same file', async () => {
 });
 
 test('the server task prefers the bundle and preserves one legacy rollback', async () => {
-  const launcher = await read('../homelab/tasks/avalon/run.sh');
+  const launcher = await read('../hearth/tasks/avalon/run.sh');
   const start = await read('../deploy/start.mjs');
   assert.match(launcher, /cd "\$\{AVALON_RELEASE_ROOT:-\$HOME\/\.local\/lib\/avalon\}\/current"/);
   assert.match(launcher, /"\$APP_DIR\/deploy\/start\.mjs"/);

@@ -13,4 +13,4 @@ exec = ["bash", "run.sh"]
 NTFY_SERVER = "https://ntfy.sh"
 NTFY_TOPIC = "${AVALON_NTFY_TOPIC}"
 NTFY_TOKEN = ""
-AVALON_UPDATE_UNIT = "homelab-task-avalon-update.service"
+AVALON_UPDATE_UNIT = "hearth-task-avalon-update.service"
