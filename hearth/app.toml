@@ -1,0 +1,6 @@
+# This app's dashboard tile, in Hearth's app.toml format.
+title = "Avalon Admin"
+description = "Read-only game server console"
+icon = "mdi-shield-crown-outline"
+category = "games"
+link = "avalon-admin"
