@@ -277,7 +277,7 @@ test('the deploy job proves the server took the commit before publishing the cli
 });
 
 test('the deployment listener cannot be talked into running anything', async () => {
-  const listener = await read('../deploy/listen.mjs');
+  const listener = await read('../hearth/tasks/avalon-listen/listen.mjs');
 
   // The topic is public by design, so the message is data, never a command.
   assert.match(listener, /\^deploy\$/);

@@ -39,5 +39,5 @@ The protected workflow publishes immutable bytes before changing `latest.json`.
 The permanently installed updater validates that pointer and archive, checks
 the release manifest, and never executes candidate deployment scripts. See
 [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml),
-[`deploy/listen.mjs`](../deploy/listen.mjs), and
+[`listen.mjs`](../hearth/tasks/avalon-listen/listen.mjs), and
 [`deploy/updater.sh`](../deploy/updater.sh).

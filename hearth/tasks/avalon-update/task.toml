@@ -2,8 +2,8 @@ description = "Reconcile Avalon with its published release pointer"
 secrets = ["AVALON_NTFY_TOPIC"]
 
 # Hourly, and on every trigger the listener receives. The updater runs from
-# this checkout, which Hearth never pulls for Avalon (update = false in its
-# app list): a change to deploy/ goes live only when someone pulls it.
+# this checkout, never from a release, so a candidate cannot decide whether it
+# is safe. Hearth fast-forwards the checkout to main on every apply.
 [schedule]
 every = "1h"
 

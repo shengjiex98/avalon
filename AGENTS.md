@@ -90,13 +90,12 @@ deployment control plane: Hearth runs `deploy/` and `hearth/tasks/` from it
 (see [Host control plane](docs/deployment.md#host-control-plane)). Keep that
 clone on `main` with no local edits, and do all work in a worktree.
 
-Changes under `deploy/` and `hearth/` do not install themselves. They go
-through CI and the normal release rollout like any other change, but a human
-must then pull the host clone and run `./hearth apply` in Hearth, whose app
-list never pulls this clone on its own. Application releases never execute or
-overwrite deployment code.
+Changes under `deploy/` and `hearth/` do not travel with a release. Hearth
+fast-forwards the host clone to `main` on every apply, which also runs nightly;
+run `./hearth apply` there to install one sooner. Application releases never
+execute or overwrite deployment code.
 
 **Updater schema changes require host verification.** After every
-`deployerSchema` bump, install the merged control plane on the host, trigger
+`deployerSchema` bump, run `./hearth apply` on the host, trigger
 reconciliation, and confirm `/api/health` serves the merged commit and the
 corresponding deployment workflow succeeds. Passing CI alone is not enough.
