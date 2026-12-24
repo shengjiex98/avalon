@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { listenForever } from '../deploy/listen.mjs';
+import { listenForever } from '../hearth/tasks/avalon-listen/listen.mjs';
 
 test('deployment listener backs off repeated connection failures', async () => {
   const waits = [];

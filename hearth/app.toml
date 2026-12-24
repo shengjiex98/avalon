@@ -1,6 +1,24 @@
-# This app's dashboard tile, in Hearth's app.toml format.
+# This app's dashboard tile and config keys, in Hearth's app.toml format.
 title = "Avalon Admin"
 description = "Read-only game server console"
 icon = "mdi-shield-crown-outline"
 category = "games"
 link = "avalon-admin"
+
+# Config keys the tasks read. Hearth validates them and lists them in
+# `./hearth config`.
+[config.AVALON_ADMIN_USERS]
+source = "sops"
+description = "Tailscale logins allowed into the Avalon admin console, comma-separated"
+
+[config.AVALON_CLOUDFLARE_ACCOUNT_ID]
+source = "sops"
+description = "Cloudflare account for Avalon's avatar generation"
+
+[config.AVALON_CLOUDFLARE_API_TOKEN]
+source = "sops"
+description = "Cloudflare Workers AI token for Avalon's avatar generation"
+
+[config.AVALON_NTFY_TOPIC]
+source = "sops"
+description = "ntfy.sh topic Avalon's deploy workflow triggers and its updater reports on"
